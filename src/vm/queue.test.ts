@@ -84,3 +84,31 @@ test("a failed download is retried by the next read", async () => {
   release.shift()!();
   expect((await second).read(0, 4)).toEqual(new TextEncoder().encode("file"));
 });
+
+test("metadata uses a completed prefetch without waiting for a stalled listing", async () => {
+  const { manifest, release, names } = await setup(1);
+  const fetchNar = globalThis.fetch;
+  let finishListing: (() => void) | undefined;
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    if (String(input).endsWith(".ls")) {
+      await new Promise<void>((resolve) => { finishListing = resolve; });
+      return new Response("", { status: 503 });
+    }
+    return fetchNar(input);
+  }) as typeof fetch;
+  const store = new Store(manifest);
+  store.prefetch(names[0]!);
+  const metadata = store.getattr(`/${names[0]}`);
+  try {
+    await tick();
+    release.shift()!();
+    const result = await Promise.race([
+      metadata,
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("metadata waited for listing")), 1000)),
+    ]);
+    expect(result).toMatchObject({ type: "file", size: 6 });
+  } finally {
+    finishListing?.();
+    await metadata;
+  }
+});

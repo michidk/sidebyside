@@ -26,7 +26,8 @@ The toolbar does the rest:
 - **Mobile** switches the browsers to a phone-sized window and, except NetSurf, a mobile user
   agent, without rebooting the VMs. Firefox and Chromium switch while they run; Epiphany restarts.
 - **Settings** sets the memory per VM, shows each pane's CPU, memory and network use, picks the
-  internet relay, and edits each browser's command-line flags.
+  internet relay, enables saved browser sessions or native screen pixel density, and edits each
+  browser's command-line flags.
 - **Console** collects the web-console messages of Firefox, Firefox ESR and Chromium in one list.
 - **Reset** forgets the saved VMs (see below) and boots every browser from scratch.
 
@@ -53,18 +54,30 @@ The link keeps everything, so you can share a comparison:
   (updates, telemetry, sync, safe browsing, extra processes). They're in `src/modules/browsers/browsers.ts` and
   editable under Settings → Browser flags; edited flags are saved in the link.
 - **Windows:** [wland](https://github.com/pithings/wland) composites the guest's Wayland windows in
-  the page; its relay runs in the guest and talks to the page over vsock.
+  the page, reading shared pixel buffers directly from VM memory. Its relay runs in the guest and
+  sends window and input messages over vsock. The page uses WebGL when wland detects a hardware
+  renderer, with Canvas 2D as the fallback for software renderers and unavailable WebGL.
+  Displays default to one pixel per CSS pixel to reduce guest rendering work. Enable Settings →
+  **Match screen pixel density**, or `&hidpi=1`, for your screen's native density. This changes the
+  device pixel ratio websites see, so enable it when comparing high-density layouts and assets.
 - **Internet:** browsers can't open raw sockets, so the guest's TCP goes over a WebSocket to a
   public [Wisp](https://github.com/MercuryWorkshop/wisp-protocol) relay
   (`wisp.mercurywork.shop`, `anura.pro`). Those relays see which hosts the VMs connect to. Use your
   own with `?wisp=wss://your-relay/`.
-- **Saved VMs:** once a browser is up, its VM is saved (memory, processes, the open page) in the
+- **Saved VMs:** opt in with Settings → **Save browser sessions**, or `&sessions=1`. Once a browser
+  is up, its VM is saved (memory, processes, the open page) in the
   site's private storage, and the next visit resumes it instead of booting Linux and starting the
   browser again. A save is tied to the browser, its flags, the memory and CPU count, and the page's
   build; anything else boots fresh. It holds what the browser had in memory, such as the cookies of
-  the page it showed; Reset deletes them. unkernel resumes VMs with a host file system only on the
-  page's thread, so `patches/` extends it to its worker mode, and the in-VM Wayland relay runs with
-  `--profile session` so the browser keeps its window across the resume.
+  the page it showed; Reset deletes them. unkernel supports restoring host file systems in worker
+  mode upstream, and the in-VM Wayland relay runs with
+  `--profile session` so the browser keeps its window across the resume. This requires guest-side
+  compositing and copied pixel data, and saving pauses the VM. It is off by default to keep live
+  interaction responsive. Package downloads stay cached with either setting.
+- **Loading and background work:** engine packages prefetch during runtime loading and boot.
+  NARs decode in workers using streaming WebAssembly, with JavaScript as a fallback.
+  Offscreen panes stop requesting guest frames and resume when visible; all visible comparisons
+  keep running. See [loading measurements](docs/performance/loading.md).
 - **Remote control:** the page drives Chromium over the DevTools protocol and Firefox over
   WebDriver BiDi, each listening on the guest's `127.0.0.1:9222` and reached through unkernel's
   `vm.connect()` (`src/vm/control.ts`). Websites in Firefox see `navigator.webdriver` as `true`, and
@@ -131,7 +144,9 @@ plain TypeScript bundled by Bun: its main thread already runs the compositor.
 - The tab needs about 2 GiB of memory per browser shown (6 GiB for the default three).
 - Ladybird and Servo don't run in the VM yet: Ladybird's JavaScript engine reserves more address
   space than the guest has, and Servo loads pages but never draws them with software OpenGL.
-- There is no GPU: browsers render in software.
+- Guest browsers render in software. The host page can use hardware WebGL to present their
+  pixels, but guest OpenGL/Vulkan forwarding is not configured. WebGL availability alone does not
+  mean hardware acceleration: software implementations such as SwiftShader use Canvas 2D instead.
 
 ## License
 

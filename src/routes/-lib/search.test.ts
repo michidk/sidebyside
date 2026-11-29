@@ -9,6 +9,10 @@ test("links are read leniently and strictly", () => {
   expect(s.mobile).toBe(true);
   expect(s.console).toBeUndefined();
   expect(s["flags-firefox"]).toBe("a=1");
+  expect(validateSearch({ sessions: "1" }).sessions).toBe(true);
+  expect(validateSearch({ sessions: "0" }).sessions).toBeUndefined();
+  expect(validateSearch({ hidpi: "1" }).hidpi).toBe(true);
+  expect(validateSearch({ hidpi: "0" }).hidpi).toBeUndefined();
 });
 
 test("browser panes: link order, unknown ids dropped, defaults when absent", () => {

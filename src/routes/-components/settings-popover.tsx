@@ -56,6 +56,28 @@ export function SettingsPopover({ open, onOpenChange, values, onChange, browsers
             </FieldLabel>
           </Field>
 
+          <Field>
+            <div className="flex items-center gap-3">
+              <Switch id="hidpi" checked={values.hidpi} onCheckedChange={(hidpi) => onChange({ ...values, hidpi })} />
+              <FieldLabel htmlFor="hidpi" className="font-normal">Match screen pixel density</FieldLabel>
+            </div>
+            <FieldDescription>
+              Sharper on high-resolution screens, but uses more CPU. Off uses one pixel per CSS pixel;
+              this also sets the pixel density websites see.
+            </FieldDescription>
+          </Field>
+
+          <Field>
+            <div className="flex items-center gap-3">
+              <Switch id="sessions" checked={values.sessions} onCheckedChange={(sessions) => onChange({ ...values, sessions })} />
+              <FieldLabel htmlFor="sessions" className="font-normal">Save browser sessions</FieldLabel>
+            </div>
+            <FieldDescription>
+              Resume sooner on your next visit. Uses a slower display path and pauses each browser while saving.
+              Leave off for smoother interaction; downloaded packages stay cached either way.
+            </FieldDescription>
+          </Field>
+
           <Field data-invalid={!relays.ok || undefined}>
             <FieldLabel htmlFor="wisp">Wisp relay</FieldLabel>
             <Input

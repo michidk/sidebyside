@@ -1,16 +1,19 @@
 // One VM: boot unkernel, mount the browser's closure at /nix/store, start the Wayland relay,
 // and launch the browser on the page's URL.
-// vm.html?browser=<id>&url=<url>[&mem=MiB][&cpus=1-4][&wisp=wss://…][&flags=one per line][&mobile=1]
+// vm.html?browser=<id>&url=<url>[&mem=MiB][&cpus=1-4][&wisp=wss://…][&flags=one per line]
+// Optional mobile=1, hidpi=1, sessions=1; benchmark=1 exposes handles without saving/restoring.
 // The page may later post { type: "mobile", on } or { type: "navigate", url }: the running browser
 // follows without a reboot (see apply() in main()).
 import type * as Unkernel from "unkernel";
 import { BROWSERS, DEFAULT_RELAYS, flagError, flagLines, type Browser } from "../modules/browsers/browsers.ts";
-import { parseMobile, parseNavigate, type ConsoleMessage, type UsageMessage } from "../modules/vm-frame/messages.ts";
+import { parseMobile, parseNavigate, parseVisibility, type ConsoleMessage, type UsageMessage } from "../modules/vm-frame/messages.ts";
 import { forgetSavedVm, loadSavedVm, saveVm, type SavedVmMeta } from "../modules/vm-frame/saved-vms.ts";
 import { connectControl, type Control } from "./control.ts";
 import { attachDesktop, sessionEnv, startRelay } from "./gui.ts";
 import { logView } from "./log-view.ts";
 import { Store, type Manifest } from "./store.ts";
+import { startupPaths } from "./startup.ts";
+import { runtimePaths } from "./runtime-paths.ts";
 
 type Vm = Unkernel.KernelHandle;
 
@@ -23,6 +26,9 @@ const url = params.get("url") ?? "https://example.com/";
 const relays = params.getAll("wisp").length ? params.getAll("wisp") : DEFAULT_RELAYS;
 const memoryMiB = MEMORY_SIZES.find((m) => m === Number(params.get("mem"))) ?? 2048;
 const mobile = params.get("mobile") === "1";
+const sessions = params.get("sessions") === "1";
+const benchmarking = params.get("benchmark") === "1";
+const hidpi = params.get("hidpi") === "1";
 // unkernel falls back to one CPU where it can't start more (it logs why).
 const cpus = Math.max(1, Math.min(4, Math.floor(Number(params.get("cpus"))) || 1));
 
@@ -144,31 +150,33 @@ async function main() {
   if (!crossOriginIsolated) throw new Error("the page is not cross-origin isolated; reload it");
 
   // Everything that doesn't depend on the kernel starts at once.
-  const unkernel: Promise<typeof Unkernel> = import(new URL("vendor/unkernel/web.mjs", location.href).href);
+  const unkernel: Promise<typeof Unkernel> = import(new URL(`${runtimePaths.unkernel}web.mjs`, location.href).href);
   const manifest: Promise<Manifest> = fetch(`closures/${browser.id}.json`).then((r) => r.json());
-  const relay = fetch("vendor/wlandr").then(async (r) => new Uint8Array(await r.arrayBuffer()));
-
-  const { checkSupport, createKernel, decodeSnapshot, encodeSnapshot } = await unkernel;
-  const support = await checkSupport();
-  if (!support.ok) throw new Error(`this browser can't run the VM: ${support.problems.join("; ")}`);
+  const relay = fetch(`${runtimePaths.wland}wlandr`).then(async (r) => new Uint8Array(await r.arrayBuffer()));
 
   progress(2);
   step(`${browser.label} (${browser.engine}) → ${url}`);
-  const { store: paths, roots } = await manifest;
+  const closure = await manifest;
+  const { store: paths } = closure;
   const expected = browser.startupMiB * 2 ** 20;
-  const store = new Store(await manifest, (e, stats) => {
+  const store = new Store(closure, (e, stats) => {
     const name = e.basename.slice(33);
     if (e.type === "fetched") line(`✓ ${name}  ${mib(e.bytes)}`, "ok");
     else line(`✗ ${name}: ${e.error}`, "err");
     progress(20 + 75 * Math.min(1, stats.bytes / expected));
   });
-  // The browser's own paths download while Linux boots.
-  for (const root of roots) store.prefetch(root, true);
+  // Engine downloads overlap runtime loading and Linux boot, rather than waiting
+  // for the guest to follow a launcher wrapper to the large executable package.
+  for (const path of startupPaths(closure, browser)) store.prefetch(path, true);
 
   // The browser's tuning flags (absent: its defaults); the page checked them, but links are shareable.
   const flags = params.has("flags") ? flagLines(params.get("flags")!) : browser.flags.defaults;
   const bad = flags.map((f) => flagError(browser.flags.kind, f)).find(Boolean);
   if (bad) throw new Error(`flags: ${bad}`);
+
+  const { checkSupport, createKernel, decodeSnapshot, encodeSnapshot } = await unkernel;
+  const support = await checkSupport();
+  if (!support.ok) throw new Error(`this browser can't run the VM: ${support.problems.join("; ")}`);
 
   // A saved VM resumes only on the same machine: memory, CPUs, flags, and this frame's build.
   const key = `${browser.id}.${await digest({ memoryMiB, cpus, flags, frame: params.get("v") })}`;
@@ -185,7 +193,7 @@ async function main() {
 
   let vm: Vm | undefined;
   let resumed: { meta: SavedVmMeta; ttys: Unkernel.TtySessionSnapshot[] } | undefined;
-  const saved = await loadSavedVm(key);
+  const saved = sessions && !benchmarking ? await loadSavedVm(key) : undefined;
   if (saved) {
     step("Resuming the saved VM");
     try {
@@ -213,6 +221,12 @@ async function main() {
   }
   // In closures below: TypeScript forgets that vm was set.
   const booted: Vm = vm;
+  // Connect before guest rendering gets busy, overlapping relay and system setup.
+  // Probe the origin only and never download the user's target page body.
+  const target = URL.canParse(url) ? new URL(url) : undefined;
+  const networkReady = target && ["http:", "https:"].includes(target.protocol)
+    ? booted.exec("/bin/sh", ["-c", 'wget -q --spider -T 20 "$1"', "sh", `${target.origin}/`]).catch(() => {})
+    : Promise.resolve();
   booted.exited.then(({ kind, reason }) => fail(`The VM stopped: ${kind}${reason ? ` (${reason})` : ""}`));
   progress(10);
 
@@ -226,16 +240,24 @@ async function main() {
   desktop.classList.toggle("phone", mobile);
   let windowShown!: () => void;
   const firstWindow = new Promise<void>((resolve) => (windowShown = resolve));
-  attachDesktop(booted, desktop, () => {
+  // Overrides and handles are available only for an explicit benchmark run.
+  const presenter = benchmarking && params.get("present") === "always" ? "always" :
+    benchmarking && params.get("present") === "never" ? "never" : "auto";
+  const desktopReady = attachDesktop(booted, desktop, () => {
     windowShown();
     progress(100);
     step(`${browser.label} is up`);
     setTimeout(() => (bootEl.hidden = !bootEl.classList.contains("error")), 400);
-  }, guest);
+  }, guest, { webgl: presenter, scale: hidpi ? undefined : 1, visible: () => wantVisible });
+  void desktopReady.then((display) => {
+    visibilityChanged = () => { for (const window of display?.windows() ?? []) window.setVisible(wantVisible); };
+    visibilityChanged();
+  });
+  if (benchmarking) void desktopReady.then((display) => Object.assign(window, { sidebysideBenchmark: { vm: booted, desktop: display } }));
   // A resumed VM's relay is still running in it and dials the page again by itself.
   if (!resumed) {
     step("Starting the Wayland relay");
-    await Promise.all([startRelay(booted, await relay), systemFiles(booted, paths)]);
+    await Promise.all([startRelay(booted, await relay, sessions), systemFiles(booted, paths)]);
   }
   progress(15);
   reportUsage(booted, browser).catch((err) => console.warn(`resource usage: ${err?.message ?? err}`));
@@ -281,8 +303,7 @@ kill -s KILL -- -${proc.pid}`]);
   // unkernel opens its relay connection on the first TCP connect and gives up after 10 s;
   // a browser starting up keeps the VM too busy for that, so connect once first.
   step("Connecting to the internet relay");
-  // Only the connection matters: busybox wget can't check TLS certificates, so https fails after it.
-  await booted.exec("/bin/sh", ["-c", 'wget -q -O /dev/null -T 20 "$1"', "sh", url]).catch(() => {});
+  await networkReady;
 
   // What the browser shows: its URL, and whether it sends the mobile user agent. A browser with
   // remote control starts with its own user agent and switches through it, so it can switch back;
@@ -365,7 +386,7 @@ kill -s KILL -- -${proc.pid}`]);
   let applying = Promise.resolve();
   changed = () => (applying = applying.then(apply).catch((err) => fail(String(err?.message ?? err))));
   changed();
-  if (!resumed) applying = applying.then(save).catch((err) => guest(`Could not save this VM: ${err?.message ?? err}`));
+  if (sessions && !resumed && !benchmarking) applying = applying.then(save).catch((err) => guest(`Could not save this VM: ${err?.message ?? err}`));
 }
 
 // A short hash of `value`, for file names.
@@ -377,9 +398,17 @@ async function digest(value: unknown) {
 // What the page wants shown: listened for from the start, applied once the browser runs.
 let wantUrl = url;
 let wantMobile = mobile;
+let wantVisible = true;
+let visibilityChanged: (() => void) | undefined;
 let changed: (() => void) | undefined;
 addEventListener("message", ({ source, origin, data }) => {
   if (source !== parent || origin !== location.origin) return;
+  const visibility = parseVisibility(data);
+  if (visibility) {
+    wantVisible = visibility.visible;
+    visibilityChanged?.();
+    return;
+  }
   const toMobile = parseMobile(data);
   const toUrl = parseNavigate(data);
   if (toMobile) wantMobile = toMobile.on;

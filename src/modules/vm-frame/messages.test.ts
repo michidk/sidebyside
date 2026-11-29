@@ -1,7 +1,15 @@
 import { expect, test } from "bun:test";
-import { parseConsole, parseMobile, parseNavigate, parseUsage } from "./messages.ts";
+import { parseConsole, parseMobile, parseNavigate, parseUsage, parseVisibility } from "./messages.ts";
 
 const usage = { type: "usage", browser: "chromium", cpu: 0.4, cpus: 4, memUsed: 1, memTotal: 2, rx: 0, tx: 0 };
+
+test("pane visibility accepts only explicit booleans", () => {
+  expect(parseVisibility({ type: "visibility", visible: false })).toEqual({ type: "visibility", visible: false });
+  expect(parseVisibility({ type: "visibility", visible: true })?.visible).toBe(true);
+  for (const value of [null, true, "visibility", { type: "visibility" }, { type: "visibility", visible: "false" }]) {
+    expect(parseVisibility(value)).toBeUndefined();
+  }
+});
 
 test("usage samples are checked", () => {
   expect(parseUsage(usage)).toEqual(usage as never);

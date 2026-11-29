@@ -1,4 +1,6 @@
 import type { Browser } from "@/modules/browsers/browsers";
+import { useEffect, useRef } from "react";
+import { watchPaneVisibility } from "../-lib/pane-visibility";
 import type { Usage } from "../-hooks/use-usage";
 import { StatsStrip } from "./stats-strip";
 
@@ -14,6 +16,10 @@ interface Props {
 }
 
 export function BrowserPane({ browser, src, order, stats, usage, frameRef, onLoad }: Props) {
+  const element = useRef<HTMLIFrameElement | null>(null);
+  useEffect(() => {
+    if (element.current) return watchPaneVisibility(element.current);
+  }, []);
   return (
     <section style={{ order }} className="flex min-h-0 flex-col border-r last:border-r-0">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-0.5 border-b px-3 py-1.5">
@@ -23,7 +29,7 @@ export function BrowserPane({ browser, src, order, stats, usage, frameRef, onLoa
         {stats && <StatsStrip usage={usage} />}
       </header>
       <iframe
-        ref={frameRef}
+        ref={(frame) => { element.current = frame; frameRef(frame); }}
         src={src}
         title={`${browser.label} in a VM`}
         allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen"

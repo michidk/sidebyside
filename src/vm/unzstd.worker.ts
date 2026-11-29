@@ -1,16 +1,17 @@
 // Decodes zstd NARs off the page's thread: the biggest unpack to hundreds of MiB.
-import { Decompress } from "fzstd";
+import { createZstdDecoder, decodeZstdJs } from "./zstd.ts";
 
-self.onmessage = ({ data: { id, compressed, size } }: MessageEvent<{ id: number; compressed: Uint8Array; size: number }>) => {
+// A failed WASM load uses the existing JS path. A corrupt NAR never falls back.
+const decoder = fetch(new URL(`../vendor/zstddec.wasm${new URL(import.meta.url).search}`, import.meta.url), { signal: AbortSignal.timeout(5000) })
+  .then(async (res) => {
+    if (!res.ok) throw new Error(`zstd WASM: HTTP ${res.status}`);
+    return createZstdDecoder(await res.arrayBuffer());
+  })
+  .catch(() => decodeZstdJs);
+
+self.onmessage = async ({ data: { id, compressed, size } }: MessageEvent<{ id: number; compressed: Uint8Array; size: number }>) => {
   try {
-    const out = new Uint8Array(size);
-    let at = 0;
-    new Decompress((chunk) => {
-      if (at + chunk.length > size) throw new Error("NAR longer than the narinfo says");
-      out.set(chunk, at);
-      at += chunk.length;
-    }).push(compressed, true);
-    if (at !== size) throw new Error(`NAR is ${at} bytes, the narinfo says ${size}`);
+    const out = (await decoder)(compressed, size);
     postMessage({ id, out }, { transfer: [out.buffer] });
   } catch (err) {
     postMessage({ id, error: String((err as Error).message ?? err) });

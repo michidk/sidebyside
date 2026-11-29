@@ -67,6 +67,8 @@ export function ComparePage() {
     const target = new URL(url).href;
     const vms = {
       mem: settings.mem,
+      sessions: settings.sessions,
+      hidpi: settings.hidpi,
       relays: relays.value,
       // A hidden browser's malformed flags fall back to its defaults if it's added later.
       flags: Object.fromEntries(flags.map(([b, f]) => [b.id, f.ok ? f.value : b.flags.defaults])),
@@ -74,7 +76,9 @@ export function ComparePage() {
     update({ url: target, ...settingsSearch(settings, relays.value, BROWSERS) });
     // A new URL for the same VMs: the running browsers open it. Otherwise (other settings, or Open
     // again on the same URL) every VM starts over.
-    if (run && target !== run.url && JSON.stringify(vms) === JSON.stringify({ mem: run.mem, relays: run.relays, flags: run.flags })) {
+    if (run && target !== run.url && JSON.stringify(vms) === JSON.stringify({
+      mem: run.mem, sessions: run.sessions, hidpi: run.hidpi, relays: run.relays, flags: run.flags,
+    })) {
       setRun({ ...run, url: target });
       for (const frame of frames.current.values())
         frame.contentWindow?.postMessage({ type: "navigate", url: target } satisfies NavigateMessage, location.origin);

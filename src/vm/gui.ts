@@ -3,6 +3,8 @@
 // guest shared memory (kwshm), which the compositor reads in place. The buffer source and
 // relay flags follow trynix's site/js/gui.js (MIT, Copyright (c) 2026 Farid Zakaria).
 import type { KernelHandle } from "unkernel/web";
+import type { BufferHandle, Wland, WlandOptions } from "wland/client";
+import { runtimePaths } from "./runtime-paths.ts";
 
 const WAYLAND_PORT = 1023;
 const HOST_CID = 2;
@@ -23,15 +25,16 @@ type Vm = KernelHandle;
 const sh = (vm: Vm, script: string, input?: Uint8Array) => vm.exec("/bin/sh", ["-c", script], { input });
 
 // Copy the relay into the guest, start it, and wait for its socket.
-export async function startRelay(vm: Vm, relay: Uint8Array) {
+export async function startRelay(vm: Vm, relay: Uint8Array, sessions = false) {
   const put = await sh(vm, `mkdir -p /usr/local/bin && cat > ${RELAY} && chmod 755 ${RELAY}`, relay);
   if (put.exitCode !== 0) throw new Error(`could not install the relay: ${put.stderr}`);
   const started = await sh(vm, [
     `mkdir -p -m 700 ${RUNTIME_DIR}`,
-    // --profile session: the compositor runs in the relay and the page only views it, so the
-    // browser keeps its window when the link drops, as when a saved VM resumes (it dials again).
-    `XDG_RUNTIME_DIR=${RUNTIME_DIR} setsid ${RELAY} --link vsock:${HOST_CID}:${WAYLAND_PORT} --buffers copy` +
-      ` --display ${DISPLAY} --xwayland off --profile session < /dev/null > ${RELAY_LOG} 2>&1 &`,
+    // A persistent session needs guest-side compositing and copied pixels. Live comparisons
+    // share buffers with the page instead, keeping that work out of the emulated CPU.
+    `XDG_RUNTIME_DIR=${RUNTIME_DIR} setsid ${RELAY} --link vsock:${HOST_CID}:${WAYLAND_PORT}` +
+      (sessions ? " --buffers copy --profile session" : " --buffers kwshm --link-on-demand") +
+      ` --display ${DISPLAY} --xwayland off < /dev/null > ${RELAY_LOG} 2>&1 &`,
     // Up to 10 s for the socket; the relay's log if it died instead.
     `for i in $(seq 100); do [ -S ${RUNTIME_DIR}/${DISPLAY} ] && exit 0; sleep 0.1; done; cat ${RELAY_LOG} >&2; exit 1`,
   ].join("\n"));
@@ -54,7 +57,7 @@ function kwshmSource(shm: NonNullable<Vm["shm"]>) {
     return Promise.all(reads.map(async (r) => r.dst.set(await file.read(r.offset, r.dst.length)))).then(() => {});
   };
   return {
-    async open(handle: { kind: string; id: number; size: number }) {
+    async open(handle: BufferHandle) {
       if (handle.kind !== "kwshm") throw new Error(`a ${handle.kind} buffer; the relay must run with --buffers kwshm`);
       const file = await shm.openId(handle.id);
       if (file.size !== handle.size) {
@@ -79,32 +82,36 @@ function kwshmSource(shm: NonNullable<Vm["shm"]>) {
 }
 
 // Show the guest's windows in `container`, each maximized to fill it.
-export function attachDesktop(vm: Vm, container: HTMLElement, onWindowShown: () => void, log: (m: string) => void) {
+export function attachDesktop(vm: Vm, container: HTMLElement, onWindowShown: () => void, log: (m: string) => void, options: Pick<WlandOptions, "webgl" | "scale"> & { visible?: () => boolean } = {}) {
   if (!vm.vsock || !vm.shm) throw new Error("the kernel has no vsock or kwshm");
   const listener = vm.vsock.listen(WAYLAND_PORT);
-  (async () => {
+  return (async () => {
     const first = await listener.accept();
     if (!first) return;
+    const initial = first;
     async function* connections() {
-      yield first;
+      yield initial;
       for (let next = await listener.accept(); next; next = await listener.accept()) yield next;
     }
     const link = Object.assign(connections(), { close: () => listener.close() });
-    const wland = await import(new URL("../vendor/wland/client.mjs", import.meta.url).href);
+    const wland: typeof import("wland/client") = await import(new URL(`../${runtimePaths.wland}client.mjs`, import.meta.url).href);
     const maximized = new WeakSet<object>();
     let shown = false;
     // Assigned below; onWindowsChange can fire before createWland resolves.
-    let desktop: { windows(): { setMaximized(on: boolean): void }[] } | null = null;
+    let desktop: Wland | null = null;
+    const { visible, ...displayOptions } = options;
     desktop = await wland.createWland({
       container,
       link: wland.createStreamLink(link),
       buffers: kwshmSource(vm.shm!),
-      webgl: "never",
+      webgl: "auto",
+      ...displayOptions,
       onWindowsChange() {
         for (const w of desktop?.windows() ?? []) {
           if (!maximized.has(w)) {
             maximized.add(w);
             w.setMaximized(true);
+            w.setVisible(visible?.() ?? true);
           }
         }
         // Each time a window appears where there was none: at start, and after a browser restart.
@@ -112,9 +119,12 @@ export function attachDesktop(vm: Vm, container: HTMLElement, onWindowShown: () 
         if (any && !shown) onWindowShown();
         shown = any;
       },
-      onEvent(e: { type: string; detail?: string }) {
+      onEvent(e) {
         if (e.type === "error") log(`wland: ${e.detail}`);
+        if (e.type === "log" && /^(webgl probe|headless browser)/.test(e.line)) log(e.line);
       },
     });
+    log(`Desktop presentation: ${desktop.view.webgl ? "WebGL" : "Canvas 2D"}`);
+    return desktop;
   })().catch((err) => log(`the compositor did not start: ${err.message ?? err}`));
 }

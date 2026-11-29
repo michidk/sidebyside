@@ -9,6 +9,8 @@ export interface Run {
   id: number;
   url: string;
   mem: string;
+  sessions: boolean;
+  hidpi: boolean;
   relays: string[];
   flags: Record<string, string[]>;
 }
@@ -29,6 +31,8 @@ export function frameSrc(b: Browser, run: Run, opts: { mobile: boolean; panes: n
     flags: (run.flags[b.id] ?? b.flags.defaults).join("\n"),
   });
   if (opts.mobile) params.set("mobile", "1");
+  if (run.sessions) params.set("sessions", "1");
+  if (run.hidpi) params.set("hidpi", "1");
   for (const relay of run.relays) params.append("wisp", relay);
   params.set("v", __FRAME_VERSION__);
   return `${import.meta.env.BASE_URL}vm.html?${params}`;

@@ -65,6 +65,8 @@ export interface Browser {
   byDefault: boolean;
   // attr or attr@version from the nixmultiverse index; the first is the browser.
   packages: string[];
+  // Direct dependencies of the roots needed at launch, including large engine NARs.
+  startupReferences?: string[];
   // About what a first start downloads (measured), for the progress bar.
   startupMiB: number;
   // Tuning the user can edit in Settings. The defaults switch off what testing a page doesn't
@@ -113,6 +115,7 @@ function gecko(id: string, label: string, attr: string, binary: string, byDefaul
     engine: "Gecko",
     byDefault,
     packages: [attr],
+    startupReferences: ["firefox-unwrapped", "firefox-esr-unwrapped"],
     startupMiB,
     flags: {
       kind: "pref",
@@ -194,6 +197,7 @@ export const BROWSERS: Browser[] = [
     engine: "Blink",
     byDefault: true,
     packages: ["chromium"],
+    startupReferences: ["chromium-unwrapped"],
     startupMiB: 290,
     flags: {
       kind: "switch",
@@ -248,6 +252,7 @@ export const BROWSERS: Browser[] = [
     engine: "WebKit",
     byDefault: true,
     packages: ["epiphany", "dbus"],
+    startupReferences: ["webkitgtk"],
     startupMiB: 250,
     flags: {
       kind: "env",

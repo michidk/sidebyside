@@ -1,0 +1,394 @@
+{
+  "decoders": {
+    "fonts": {
+      "name": "slba59srjsfn2arqfcy7qk48sr3zl6i9-dejavu-fonts-2.37",
+      "compressedBytes": 3570818,
+      "narBytes": 9485368,
+      "initMs": 1.934999942779541,
+      "wasmHeapBytes": 16908288,
+      "js": {
+        "medianMs": 152.5750002861023,
+        "minMs": 110.37999963760376,
+        "maxMs": 225.34999990463257,
+        "samplesMs": [
+          152.5750002861023,
+          129.3899998664856,
+          110.37999963760376,
+          225.34999990463257,
+          180.4249997138977
+        ]
+      },
+      "wasm": {
+        "medianMs": 27.730000019073486,
+        "minMs": 25.244999885559082,
+        "maxMs": 56.68499994277954,
+        "samplesMs": [
+          26.80999994277954,
+          28.664999961853027,
+          25.244999885559082,
+          27.730000019073486,
+          56.68499994277954
+        ]
+      },
+      "verifiedOutputs": 12
+    },
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "chromium": {
+      "name": "f9vhg3zyyg58az5fjir857bg08gk985g-chromium-unwrapped-158.0.8127.36",
+      "compressedBytes": 163604863,
+      "narBytes": 711229488,
+      "initMs": 3.5550003051757812,
+      "wasmHeapBytes": 16908288,
+      "js": {
+        "medianMs": 11013.400000095367,
+        "minMs": 10435.75,
+        "maxMs": 11589.335000038147,
+        "samplesMs": [
+          11013.400000095367,
+          10729.014999866486,
+          11589.335000038147,
+          10435.75,
+          11249.55999994278
+        ]
+      },
+      "wasm": {
+        "medianMs": 2522.8550000190735,
+        "minMs": 2464.1849999427795,
+        "maxMs": 2805.8399996757507,
+        "samplesMs": [
+          2464.1849999427795,
+          2484.5599999427795,
+          2805.8399996757507,
+          2651.664999961853,
+          2522.8550000190735
+        ]
+      },
+      "verifiedOutputs": 12
+    }
+  },
+  "visibilityObserver": {
+    "shown": true,
+    "hidden": false,
+    "reload": false,
+    "restored": true,
+    "messages": [
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "fallback": {
+    "bytes": 9485368,
+    "validHash": true
+  },
+  "supersededRuntimeChecks": {
+    "reason": "These checks used unversioned SDK URLs and may have reused older cached runtimes. They do not validate the pinned runtime upgrade.",
+    "visibilityRuns": [
+      {
+        "trial": 0,
+        "visible": true,
+        "elapsedMs": 3000.255000114441,
+        "commits": 15,
+        "commitsPerSecond": 4.999575035931227,
+        "medianGapMs": 186.22499990463257,
+        "p95GapMs": 260.4949998855591,
+        "damagedPixels": 14592000,
+        "presentationMs": 11.77500057220459,
+        "guestBusyCpus": 1.1226944667201284,
+        "vsockBytesIn": 2556,
+        "vsockBytesOut": 1980,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 0,
+        "visible": false,
+        "elapsedMs": 3000.3550000190735,
+        "commits": 0,
+        "commitsPerSecond": 0,
+        "damagedPixels": 0,
+        "presentationMs": 0,
+        "guestBusyCpus": 0.0062402496099844,
+        "vsockBytesIn": 202,
+        "vsockBytesOut": 0,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 1,
+        "visible": false,
+        "elapsedMs": 3000.3550000190735,
+        "commits": 0,
+        "commitsPerSecond": 0,
+        "damagedPixels": 0,
+        "presentationMs": 0,
+        "guestBusyCpus": 0,
+        "vsockBytesIn": 206,
+        "vsockBytesOut": 0,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 1,
+        "visible": true,
+        "elapsedMs": 3000.2199997901917,
+        "commits": 15,
+        "commitsPerSecond": 4.99963336056988,
+        "medianGapMs": 199.09499979019165,
+        "p95GapMs": 237.875,
+        "damagedPixels": 14592000,
+        "presentationMs": 12.439999103546143,
+        "guestBusyCpus": 1.105304829770388,
+        "vsockBytesIn": 2461,
+        "vsockBytesOut": 1980,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "visible": true,
+        "elapsedMs": 3000.1799998283386,
+        "commits": 16,
+        "commitsPerSecond": 5.3330133528373205,
+        "medianGapMs": 166.67000007629395,
+        "p95GapMs": 260.16000032424927,
+        "damagedPixels": 15564800,
+        "presentationMs": 12.53000020980835,
+        "guestBusyCpus": 1.12609040444092,
+        "vsockBytesIn": 2623,
+        "vsockBytesOut": 2112,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "visible": false,
+        "elapsedMs": 3000.3550000190735,
+        "commits": 0,
+        "commitsPerSecond": 0,
+        "damagedPixels": 0,
+        "presentationMs": 0,
+        "guestBusyCpus": 0.003105590062111801,
+        "vsockBytesIn": 99,
+        "vsockBytesOut": 0,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "visible": false,
+        "elapsedMs": 3000.335000038147,
+        "commits": 0,
+        "commitsPerSecond": 0,
+        "damagedPixels": 0,
+        "presentationMs": 0,
+        "guestBusyCpus": 0.003134796238244514,
+        "vsockBytesIn": 103,
+        "vsockBytesOut": 0,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "visible": true,
+        "elapsedMs": 3000.210000038147,
+        "commits": 10,
+        "commitsPerSecond": 3.3331000162898103,
+        "medianGapMs": 257.5,
+        "p95GapMs": 541.9400000572205,
+        "damagedPixels": 9728000,
+        "presentationMs": 18.934998989105225,
+        "guestBusyCpus": 1.1579818031430935,
+        "vsockBytesIn": 2041,
+        "vsockBytesOut": 161759,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "visible": true,
+        "elapsedMs": 3000.1550002098083,
+        "commits": 10,
+        "commitsPerSecond": 3.333161119775703,
+        "medianGapMs": 267.18499994277954,
+        "p95GapMs": 536.5650000572205,
+        "damagedPixels": 9728000,
+        "presentationMs": 16.804999828338623,
+        "guestBusyCpus": 1.1051752921535893,
+        "vsockBytesIn": 1683,
+        "vsockBytesOut": 1320,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      },
+      {
+        "trial": 4,
+        "visible": false,
+        "elapsedMs": 3002.204999923706,
+        "commits": 0,
+        "commitsPerSecond": 0,
+        "damagedPixels": 0,
+        "presentationMs": 0,
+        "guestBusyCpus": 0.01586042823156225,
+        "vsockBytesIn": 206,
+        "vsockBytesOut": 0,
+        "shmReads": 0,
+        "shmInPlaceReads": 0,
+        "shmOpen": 2,
+        "presenter": {
+          "webgl": 0,
+          "canvas2d": 2
+        },
+        "cpus": 4,
+        "dpr": 2,
+        "canvases": [
+          {
+            "width": 1280,
+            "height": 760
+          }
+        ]
+      }
+    ],
+    "integration": {
+      "startup": [
+        "0.1sBooting Linux on 4 CPUs",
+        "2.7sMounting /nix/store from cache.nixos.org",
+        "4.2s\u2713 chromium-unwrapped-158.0.8127.36  156.0 MiB",
+        "4.2sStarting the Wayland relay",
+        "4.3sConnecting to the internet relay",
+        "4.8s[net] wisp connected: wss://wisp.mercurywork.shop/ (handshake 546 ms, buffer 128 packets)",
+        "4.8sStarting Chromium; packages download as it opens them",
+        "28.4sChromium is up"
+      ],
+      "title": "Example Domain",
+      "url": "https://example.com/"
+    },
+    "snapshot": {
+      "before": "worker-mounted file survived",
+      "after": "worker-mounted file survived",
+      "exitCode": 0,
+      "encodedBytes": 30870179
+    },
+    "snapshotState": "complete",
+    "vmStopped": true,
+    "visibleState": "complete"
+  }
+}

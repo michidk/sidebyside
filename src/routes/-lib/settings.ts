@@ -4,6 +4,8 @@ import { DEFAULT_MEMORY, type PageSearch } from "./search";
 
 export interface SettingsValues {
   mem: string;
+  sessions: boolean;
+  hidpi: boolean;
   // Relay URLs separated by spaces or commas; empty means the public relays.
   relays: string;
   // Each browser's flags, one per line.
@@ -29,6 +31,8 @@ export const defaultFlags = (b: Browser) => b.flags.defaults.join("\n");
 export function settingsFromSearch(search: PageSearch, browsers: Browser[]): SettingsValues {
   return {
     mem: search.mem ?? DEFAULT_MEMORY,
+    sessions: search.sessions === true,
+    hidpi: search.hidpi === true,
     relays: (search.wisp ?? []).join(" "),
     flags: Object.fromEntries(browsers.map((b) => [b.id, search[`flags-${b.id}`] ?? defaultFlags(b)])),
   };
@@ -38,6 +42,8 @@ export function settingsFromSearch(search: PageSearch, browsers: Browser[]): Set
 export function settingsSearch(values: SettingsValues, relays: string[], browsers: Browser[]): Partial<PageSearch> {
   const search: Partial<PageSearch> = {
     mem: values.mem === DEFAULT_MEMORY ? undefined : values.mem,
+    sessions: values.sessions || undefined,
+    hidpi: values.hidpi || undefined,
     wisp: relays.length ? relays : undefined,
   };
   for (const b of browsers) {

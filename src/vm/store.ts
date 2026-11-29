@@ -109,7 +109,14 @@ export class Store implements Fs {
       }
     }
     let tree = this.trees.get(basename);
-    if (!tree && !needData) tree = (await this.listing(basename)) ?? undefined;
+    if (!tree && !needData) {
+      const listing = this.listing(basename);
+      const pending = this.nars.get(basename);
+      // A slow .ls request must not hold up a package that has already arrived.
+      // Failed prefetches still fall back to the listing, then a normal read retry.
+      tree = (await (pending ? Promise.race([listing, pending.catch(() => listing)]) : listing)) ?? undefined;
+      tree ??= this.trees.get(basename);
+    }
     tree ??= await this.nar(basename, true);
     const node = tree.get(rel);
     if (!node) throw fsError("ENOENT", `${path}: no such file`);

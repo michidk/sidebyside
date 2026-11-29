@@ -29,17 +29,23 @@ async function download(info: PathInfo): Promise<Uint8Array<ArrayBuffer>> {
   };
   // Bun (the tests) has neither.
   if (!globalThis.caches || !globalThis.navigator?.locks) return get();
-  return navigator.locks.request(`nar ${info.url}`, async () => {
-    const cache = await caches.open(CACHE);
-    const hit = await cache.match(info.url);
-    if (hit) {
-      const bytes = new Uint8Array(await hit.arrayBuffer());
-      if (bytes.length === info.fileSize) return bytes;
-    }
-    const bytes = await get();
-    // Response copies the bytes. Out of quota is fine: the page works uncached.
-    await cache.put(info.url, new Response(bytes)).catch(() => {});
-    return bytes;
+  return new Promise((resolve, reject) => {
+    void navigator.locks.request(`nar ${info.url}`, async () => {
+      // Storage can be disabled or unavailable. Downloading still works in that case.
+      const cache = await caches.open(CACHE).catch(() => undefined);
+      const hit = await cache?.match(info.url).catch(() => undefined);
+      const cached = await hit?.arrayBuffer().catch(() => undefined);
+      if (cached?.byteLength === info.fileSize) return new Uint8Array(cached);
+
+      const bytes = await get();
+      // Response copies synchronously, before the decoder can transfer/detach bytes.
+      const response = cache ? new Response(bytes) : undefined;
+      resolve(bytes);
+      // Keep the lock until persistence finishes so other panes reuse this download,
+      // while this pane can already decompress and verify it. Quota errors are fine.
+      if (cache && response) await cache.put(info.url, response).catch(() => {});
+      return bytes;
+    }).then(resolve, reject);
   });
 }
 

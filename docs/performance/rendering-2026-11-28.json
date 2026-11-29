@@ -1,0 +1,800 @@
+{
+  "date": "2026-11-28",
+  "environment": {
+    "browser": "T3 shared Chromium 157, headless, software SwiftShader",
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "dpr": 2
+    },
+    "guest": {
+      "browser": "Chromium 158",
+      "memoryMiB": 2048,
+      "cpus": 4
+    },
+    "hostLogicalCpus": 12,
+    "hostLoadRange": [
+      6,
+      8
+    ],
+    "scope": "One VM; network-free full-window canvas animation; 5-second samples. Scale order alternated within each VM. Transport modes ran in separate VMs, so their small FPS differences are inconclusive."
+  },
+  "presenter": {
+    "width": 1280,
+    "height": 720,
+    "frames": 30,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "autoUsesGl": false,
+    "logs": [
+      "context lost"
+    ],
+    "runs": [
+      {
+        "mode": "2d",
+        "msPerFrame": 4.675833336512247,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 19.777333339055378,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 19.46200000445048,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 6.716000000635783,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 4.481499989827474,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 18.286500008900962,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 28.189333343505858,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 5.028833341598511,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 5.551500002543132,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 18.545333337783813,
+        "correct": true
+      }
+    ]
+  },
+  "sharedMemoryScaleRuns": [
+    {
+      "scale": 1,
+      "elapsedMs": 5000.5599999427795,
+      "commits": 25,
+      "commitsPerSecond": 4.999440062770184,
+      "medianGapMs": 190.30999994277954,
+      "p95GapMs": 230.5199999809265,
+      "damagedPixels": 25600000,
+      "presentationMs": 22.005000114440918,
+      "guestBusyCpus": 1.1461427886919022,
+      "vsockBytesIn": 4242,
+      "vsockBytesOut": 3300,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.5599999427795,
+      "commits": 6,
+      "commitsPerSecond": 1.1998656150648441,
+      "medianGapMs": 819.7000002861023,
+      "p95GapMs": 840.7199997901917,
+      "damagedPixels": 24576000,
+      "presentationMs": 19.575000286102295,
+      "guestBusyCpus": 1.141732283464567,
+      "vsockBytesIn": 1390,
+      "vsockBytesOut": 50010,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.235000133514,
+      "commits": 6,
+      "commitsPerSecond": 1.199943602618635,
+      "medianGapMs": 744.6750001907349,
+      "p95GapMs": 842.7249999046326,
+      "damagedPixels": 24576000,
+      "presentationMs": 17.859999656677246,
+      "guestBusyCpus": 1.0343473994111874,
+      "vsockBytesIn": 1252,
+      "vsockBytesOut": 792,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5000.35000038147,
+      "commits": 25,
+      "commitsPerSecond": 4.999650024116868,
+      "medianGapMs": 202.5900001525879,
+      "p95GapMs": 234.09999990463257,
+      "damagedPixels": 25600000,
+      "presentationMs": 23.30500030517578,
+      "guestBusyCpus": 1.1224392567889472,
+      "vsockBytesIn": 4262,
+      "vsockBytesOut": 3300,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5002.589999675751,
+      "commits": 24,
+      "commitsPerSecond": 4.797514887599342,
+      "medianGapMs": 211,
+      "p95GapMs": 247.6449999809265,
+      "damagedPixels": 24576000,
+      "presentationMs": 33.3799991607666,
+      "guestBusyCpus": 1.1425873465533523,
+      "vsockBytesIn": 4100,
+      "vsockBytesOut": 3168,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.244999885559,
+      "commits": 7,
+      "commitsPerSecond": 1.3999314033932757,
+      "medianGapMs": 729.25,
+      "p95GapMs": 776.4550004005432,
+      "damagedPixels": 28672000,
+      "presentationMs": 22.485000610351562,
+      "guestBusyCpus": 1.04,
+      "vsockBytesIn": 1402,
+      "vsockBytesOut": 924,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.294999599457,
+      "commits": 7,
+      "commitsPerSecond": 1.3999174049852514,
+      "medianGapMs": 745.0199999809265,
+      "p95GapMs": 791.9249997138977,
+      "damagedPixels": 28672000,
+      "presentationMs": 26.645000457763672,
+      "guestBusyCpus": 1.0406663400293974,
+      "vsockBytesIn": 1398,
+      "vsockBytesOut": 924,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5000.395000457764,
+      "commits": 21,
+      "commitsPerSecond": 4.199668225825668,
+      "medianGapMs": 221.24500036239624,
+      "p95GapMs": 307.8949999809265,
+      "damagedPixels": 21504000,
+      "presentationMs": 20.179999828338623,
+      "guestBusyCpus": 1.1341579448144625,
+      "vsockBytesIn": 3618,
+      "vsockBytesOut": 2772,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5000.335000038147,
+      "commits": 25,
+      "commitsPerSecond": 4.999665022405354,
+      "medianGapMs": 207.13499975204468,
+      "p95GapMs": 245.6749997138977,
+      "damagedPixels": 25600000,
+      "presentationMs": 29.574999809265137,
+      "guestBusyCpus": 1.1158798283261802,
+      "vsockBytesIn": 4146,
+      "vsockBytesOut": 3300,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.3949999809265,
+      "commits": 7,
+      "commitsPerSecond": 1.3998894087420495,
+      "medianGapMs": 758.8600001335144,
+      "p95GapMs": 764.0100002288818,
+      "damagedPixels": 28672000,
+      "presentationMs": 24.725000381469727,
+      "guestBusyCpus": 1.0382728164867516,
+      "vsockBytesIn": 1310,
+      "vsockBytesOut": 924,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    }
+  ],
+  "sharedMemoryProfile": [
+    {
+      "pid": "212",
+      "name": "(chromium)",
+      "cpuTicks": 308
+    },
+    {
+      "pid": "265",
+      "name": "(chromium)",
+      "cpuTicks": 28
+    },
+    {
+      "pid": "135",
+      "name": "(chromium)",
+      "cpuTicks": 8
+    },
+    {
+      "pid": "126",
+      "name": "(wlandr)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "215",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "218",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "254",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "280",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    }
+  ],
+  "copiedPixelScaleRuns": [
+    {
+      "scale": 1,
+      "elapsedMs": 5000.324999809265,
+      "commits": 23,
+      "commitsPerSecond": 4.59970101960919,
+      "medianGapMs": 216.92000007629395,
+      "p95GapMs": 248.5800004005432,
+      "damagedPixels": 20990720,
+      "presentationMs": 24.16500186920166,
+      "guestBusyCpus": 1.448467966573816,
+      "vsockBytesIn": 1051320,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.369999885559,
+      "commits": 6,
+      "commitsPerSecond": 1.1999112065981756,
+      "medianGapMs": 765.3700003623962,
+      "p95GapMs": 841.5049996376038,
+      "damagedPixels": 21903360,
+      "presentationMs": 21.815001487731934,
+      "guestBusyCpus": 1.3703007518796992,
+      "vsockBytesIn": 1016230,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.305000305176,
+      "commits": 6,
+      "commitsPerSecond": 1.1999268043916944,
+      "medianGapMs": 805.6100001335144,
+      "p95GapMs": 1050.8149995803833,
+      "damagedPixels": 21903360,
+      "presentationMs": 19.460000038146973,
+      "guestBusyCpus": 1.426944971537002,
+      "vsockBytesIn": 1026013,
+      "vsockBytesOut": 172727,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5000.170000076294,
+      "commits": 11,
+      "commitsPerSecond": 2.1999252025095464,
+      "medianGapMs": 494.29500007629395,
+      "p95GapMs": 550.2550001144409,
+      "damagedPixels": 10039040,
+      "presentationMs": 13.574999809265137,
+      "guestBusyCpus": 1.297246850209986,
+      "vsockBytesIn": 503141,
+      "vsockBytesOut": 49218,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5000.5650000572205,
+      "commits": 12,
+      "commitsPerSecond": 2.399728830614678,
+      "medianGapMs": 470.71499967575073,
+      "p95GapMs": 551.4700002670288,
+      "damagedPixels": 10951680,
+      "presentationMs": 13.980000019073486,
+      "guestBusyCpus": 1.208955223880597,
+      "vsockBytesIn": 547967,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.220000267029,
+      "commits": 6,
+      "commitsPerSecond": 1.1999472022590165,
+      "medianGapMs": 758.6399998664856,
+      "p95GapMs": 873.4700002670288,
+      "damagedPixels": 21903360,
+      "presentationMs": 36.30499982833862,
+      "guestBusyCpus": 1.3997181775481446,
+      "vsockBytesIn": 1008070,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.2300000190735,
+      "commits": 7,
+      "commitsPerSecond": 1.3999356029569237,
+      "medianGapMs": 803.3099999427795,
+      "p95GapMs": 858.1300001144409,
+      "damagedPixels": 25553920,
+      "presentationMs": 21.104999542236328,
+      "guestBusyCpus": 1.4023529411764706,
+      "vsockBytesIn": 1177959,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5002.070000171661,
+      "commits": 21,
+      "commitsPerSecond": 4.198261919421224,
+      "medianGapMs": 228.23999977111816,
+      "p95GapMs": 401.5349998474121,
+      "damagedPixels": 19165440,
+      "presentationMs": 31.054999828338623,
+      "guestBusyCpus": 1.502824858757062,
+      "vsockBytesIn": 961705,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "elapsedMs": 5000.324999809265,
+      "commits": 23,
+      "commitsPerSecond": 4.59970101960919,
+      "medianGapMs": 220.11999988555908,
+      "p95GapMs": 250.4700002670288,
+      "damagedPixels": 20990720,
+      "presentationMs": 24.249999523162842,
+      "guestBusyCpus": 1.485239852398524,
+      "vsockBytesIn": 1037695,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "elapsedMs": 5000.275000095367,
+      "commits": 7,
+      "commitsPerSecond": 1.399923004208067,
+      "medianGapMs": 802.5100002288818,
+      "p95GapMs": 872.2549996376038,
+      "damagedPixels": 25553920,
+      "presentationMs": 21.874999523162842,
+      "guestBusyCpus": 1.3647502356267671,
+      "vsockBytesIn": 1176355,
+      "vsockBytesOut": 0,
+      "shmReads": 0,
+      "shmInPlaceReads": 0,
+      "shmOpen": 0,
+      "presenter": {
+        "webgl": 0,
+        "canvas2d": 1
+      },
+      "cpus": 4,
+      "dpr": 2,
+      "canvases": [
+        {
+          "width": 2560,
+          "height": 1600
+        }
+      ]
+    }
+  ],
+  "copiedPixelProfile": [
+    {
+      "pid": "215",
+      "name": "(chromium)",
+      "cpuTicks": 308
+    },
+    {
+      "pid": "128",
+      "name": "(wlandr)",
+      "cpuTicks": 142
+    },
+    {
+      "pid": "268",
+      "name": "(chromium)",
+      "cpuTicks": 25
+    },
+    {
+      "pid": "139",
+      "name": "(chromium)",
+      "cpuTicks": 9
+    },
+    {
+      "pid": "218",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "222",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "257",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "283",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    },
+    {
+      "pid": "471",
+      "name": "(chromium)",
+      "cpuTicks": 0
+    }
+  ],
+  "presenterExploratory": {
+    "width": 1280,
+    "height": 720,
+    "frames": 30,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "autoUsesGl": false,
+    "logs": [
+      "webgl probe: \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\" → no hardware signal, 2d present",
+      "context lost"
+    ],
+    "runs": [
+      {
+        "mode": "2d",
+        "msPerFrame": 6.525333340962728,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 27.57549999554952,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 26.792166662216186,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 9.52966667811076,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 6.819999996821085,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 24.351166661580404,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 28.3818333307902,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 6.176333332061768,
+        "correct": true
+      },
+      {
+        "mode": "2d",
+        "msPerFrame": 4.909500010808309,
+        "correct": true
+      },
+      {
+        "mode": "webgl2",
+        "msPerFrame": 24.690666675567627,
+        "correct": true
+      }
+    ]
+  },
+  "verification": {
+    "savedSessionResumedWithoutFallback": true,
+    "defaultGuestDprReportedAsOne": true,
+    "defaultCanvas": [
+      {
+        "width": 1280,
+        "height": 710
+      }
+    ]
+  }
+}

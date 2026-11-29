@@ -1,7 +1,7 @@
 // The page's state in its link: ?url=…&browsers=chromium,firefox (the panes, in order; absent
 // means the browsers marked byDefault) plus the settings: &mem=MiB (absent: 2048), &wisp=wss://…
 // (repeatable; absent means the public relays), &flags-<browser>=… (one per line; absent means
-// the defaults), &mobile=1, &console=1 and &stats=1.
+// the defaults), &mobile=1, &console=1, &stats=1, &sessions=1 and &hidpi=1.
 import { BROWSERS, type Browser } from "@/modules/browsers/browsers";
 
 export const MEMORY_SIZES = ["1024", "2048"] as const;
@@ -15,6 +15,8 @@ export interface PageSearch {
   mobile?: boolean;
   console?: boolean;
   stats?: boolean;
+  sessions?: boolean;
+  hidpi?: boolean;
   [flags: `flags-${string}`]: string | undefined;
 }
 
@@ -32,6 +34,8 @@ export function validateSearch(raw: Record<string, unknown>): PageSearch {
     mobile: on(raw.mobile),
     console: on(raw.console),
     stats: on(raw.stats),
+    sessions: on(raw.sessions),
+    hidpi: on(raw.hidpi),
   };
   for (const b of BROWSERS) search[`flags-${b.id}`] = text(raw[`flags-${b.id}`]);
   return search;

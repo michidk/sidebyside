@@ -36,6 +36,16 @@ export interface NavigateMessage {
 }
 
 const LEVELS: ConsoleLevel[] = ["log", "info", "warn", "error", "debug"];
+export interface VisibilityMessage {
+  type: "visibility";
+  visible: boolean;
+}
+
+export function parseVisibility(data: unknown): VisibilityMessage | undefined {
+  if (typeof data !== "object" || data === null || !("type" in data) || data.type !== "visibility" || !("visible" in data) || typeof data.visible !== "boolean") return;
+  return { type: "visibility", visible: data.visible };
+}
+
 const known = (id: unknown) => BROWSERS.some((b) => b.id === id);
 
 export function parseConsole(data: unknown): ConsoleMessage | undefined {
