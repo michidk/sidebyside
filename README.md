@@ -1,16 +1,25 @@
-# Side by Side
+<h1 align="center">Side by Side</h1>
 
-Open one URL in several real desktop browsers at once and compare how each engine renders it. Every
-browser runs in its own Linux VM inside your tab, so there is nothing to install and no server
-behind the page.
+<p align="center">
+  Open one URL in several real desktop browsers at once and compare how each engine renders it.<br>
+  Every browser runs in its own Linux VM inside your tab: nothing to install, no server behind the page.
+</p>
 
-**[Open Side by Side](https://michidk.github.io/sidebyside/)** · [Use it](#use-it) ·
-[How it works](#how-it-works) · [Build and deploy](#build-and-deploy)
+<p align="center">
+  <a href="https://michidk.github.io/sidebyside/"><strong>Open Side by Side</strong></a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#build-and-deploy">Build and deploy</a>
+</p>
 
-[![Pages deployment](https://github.com/michidk/sidebyside/actions/workflows/pages.yml/badge.svg)](https://github.com/michidk/sidebyside/actions/workflows/pages.yml)
-[![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-blue)](#license)
+<p align="center">
+  <a href="https://github.com/michidk/sidebyside/actions/workflows/pages.yml"><img src="https://github.com/michidk/sidebyside/actions/workflows/pages.yml/badge.svg" alt="Pages deployment"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-blue" alt="License: MIT or Apache-2.0"></a>
+</p>
 
-![example.com open in Firefox, Chromium and Epiphany, one pane each, under the URL bar with the Browsers, Mobile, Settings and Console controls](docs/assets/screenshot.webp)
+<p align="center">
+  <img src="docs/assets/screenshot.webp" alt="example.com open in Firefox, Chromium and Epiphany, one pane each, under the URL bar with the Browsers, Mobile, Settings and Console controls">
+</p>
 
 ## Use it
 
