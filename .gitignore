@@ -4,6 +4,7 @@ public/vendor/
 public/vm/
 public/vm.html
 public/coi-serviceworker.js
+public/isolation.js
 dist/
 .output/
 .tanstack/

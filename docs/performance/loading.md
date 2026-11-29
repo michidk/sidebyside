@@ -63,6 +63,26 @@ include the exact package version so relative JS and WASM requests change
 together on an upgrade. Tests cover transitive imports, cycles, missing files,
 and the actual pinned wland graph containing `dnd.mjs`.
 
+Cached pages from before URL versioning still request `/vendor/unkernel/unkernel.wasm`
+and the other unversioned runtime paths. The build also retains their original
+unkernel and wland releases at those paths, including the original relay. These
+come from pinned build-only aliases; new pages download only the versioned runtimes.
+A build regression test checks both module graphs and their matching WASM files.
+A browser smoke test booted the legacy worker SDK and executed a shell command
+successfully using the formerly missing unversioned kernel URL.
+
+Keeping old URLs alone does not repair a mixed browser HTTP cache. The upstream
+isolation worker also skipped registration once a page was already isolated,
+so such a page could keep using the old fetch policy. `isolation.js` retains the
+pinned COOP/COEP handling, revalidates same-origin resources, and checks for
+worker updates even on isolated pages it controls. It reloads once on
+`controllerchange`, after activation, instead of reloading on `updatefound`
+before the replacement is ready. Nix cache requests keep their existing policy.
+Tests exercise fetch headers, revalidation, and an already isolated loader's
+upgrade and reload behavior. A browser that started under `coi-serviceworker.js`
+upgraded to `isolation.js` and stayed cross-origin isolated.
+
+
 The network warmup starts immediately after boot, alongside mount, relay and
 system-file setup. It probes only the target HTTP(S) origin with `wget --spider`,
 avoiding a duplicate download of the target page body. Non-HTTP URLs skip the
@@ -82,13 +102,16 @@ so those changes invalidate frame/snapshot keys too. The WASM request carries
 that version. Guest GL/Vulkan forwarding remains unconfigured; the runtime
 upgrade does not by itself enable GPU rendering inside the guest browsers.
 
-`bun run check`, `bun test` (40 passing), and the production build pass.
+`bun run check`, `bun test` (43 passing), and the production build pass.
 The managed preview doctor passed. Tests cover corrupt/truncated
 streams, multiple frames, output-size bounds, recovery after decode errors,
 scratch-memory growth, cache concurrency and strict visibility messages. The
 versioned runtime was exercised with Chromium in a fresh incognito session.
-Firefox reached compositor initialization, but its page load was not verified
-before the smoke-test tab was closed. Epiphany was not retested in this pass.
+A subsequent existing-profile upgrade from the old isolation worker booted all
+three browsers and visibly rendered example.com without the compositor import
+failure. Epiphany displayed a Page Unresponsive dialog after rendering, so this
+confirms startup recovery, not sustained responsiveness. All three VMs were
+closed after the check.
 
 Raw measurements and integration observations:
 [loading-2026-11-28.json](loading-2026-11-28.json).

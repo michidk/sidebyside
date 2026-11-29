@@ -20,6 +20,11 @@ behind the page.
    later visits reuse the cache.
 3. Compare the panes. Each pane is the real browser: click, scroll and type in it as usual.
 
+Each pane's header has a **Full screen** button to enlarge the running browser without restarting
+it. Press **Esc** or the exit button to return. If full screen is unavailable, the pane fills the
+page instead. **Open in a new tab** starts a separate browser session with the current comparison
+URL and settings; it does not transfer the running browser's tabs or history.
+
 The toolbar does the rest:
 
 - **Browsers** adds Firefox ESR and NetSurf (its own engine) and sets the order of the panes.

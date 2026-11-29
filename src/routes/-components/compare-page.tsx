@@ -173,6 +173,7 @@ export function ComparePage() {
             key={`${run!.id}:${b.id}`}
             browser={b}
             src={panes[b.id]!}
+            standaloneSrc={frameSrc(b, run!, { mobile, panes: 1 })}
             order={shown.indexOf(b)}
             stats={search.stats === true}
             usage={usage[b.id]}

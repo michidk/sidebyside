@@ -5,6 +5,7 @@
 import { mkdir, rm, cp } from "node:fs/promises";
 import { brotliDecompressSync } from "node:zlib";
 import { copyRuntimeModules } from "./runtime-assets.ts";
+import { isolationWorker } from "./isolation-worker.ts";
 import { runtimePaths } from "../src/vm/runtime-paths.ts";
 
 const root = new URL("../", import.meta.url).pathname;
@@ -37,8 +38,22 @@ await cp(mod("zstddec/LICENSE"), `${pub}vendor/zstddec-LICENSE`);
 // The relay the guest runs: wland's prebuilt static aarch64 binary.
 await Bun.write(`${wlandDir}wlandr`, brotliDecompressSync(await Bun.file(mod("wland/dist/wlandr-linux-arm64.br")).bytes()));
 
+// Pages opened before runtime URLs were versioned can still request these paths.
+// Keep their original SDKs, WASM and relay together: a new WASM is not necessarily
+// compatible with an older SDK already cached in the browser.
+const legacyKernelDir = `${pub}vendor/unkernel/`;
+const legacyWlandDir = `${pub}vendor/wland/`;
+await copyRuntimeModules(mod("unkernel-legacy/dist"), legacyKernelDir, "web.mjs");
+await cp(mod("unkernel-legacy/dist/unkernel.wasm"), `${legacyKernelDir}unkernel.wasm`);
+for (const f of ["LICENSE", "LICENSE-MIT"]) await cp(mod(`unkernel-legacy/${f}`), `${legacyKernelDir}${f}`);
+await copyRuntimeModules(mod("wland-legacy/dist"), legacyWlandDir, "client.mjs");
+await cp(mod("wland-legacy/dist/wland.wasm"), `${legacyWlandDir}wland.wasm`);
+await cp(mod("wland-legacy/LICENSE"), `${legacyWlandDir}LICENSE`);
+await Bun.write(`${pub}vendor/wlandr`, brotliDecompressSync(await Bun.file(mod("wland-legacy/dist/wlandr-linux-arm64.br")).bytes()));
+
 // Static hosts can't send COOP/COEP; this service worker adds them.
 await cp(mod("coi-serviceworker/coi-serviceworker.js"), `${pub}coi-serviceworker.js`);
+await Bun.write(`${pub}isolation.js`, isolationWorker(await Bun.file(mod("coi-serviceworker/coi-serviceworker.js")).text()));
 
 const built = await Bun.build({
   entrypoints: [`${root}src/vm/main.ts`, `${root}src/vm/unzstd.worker.ts`],

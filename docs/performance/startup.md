@@ -37,7 +37,7 @@ cold or warm browser launch time. No end-to-end startup speedup is claimed.
 
 The subsequent runtime upgrade, streaming WASM decoder, relay overlap and hidden
 pane behavior are documented in [loading.md](loading.md), including browser
-measurements and the current 40-test verification result.
+measurements and the current 43-test verification result.
 
 The remaining startup costs include large engine transfers, per-VM decompression
 and verification, guest initialization, and relay connection setup. Cache hits

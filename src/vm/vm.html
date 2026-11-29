@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Browser VM</title>
-<!-- Adds COOP/COEP for static hosts (no-op once isolated). coepCredentialless off for Safari. -->
+<!-- Adds COOP/COEP for static hosts and checks for worker updates. coepCredentialless off for Safari. -->
 <script>window.coi = { coepCredentialless: () => false };</script>
-<script src="coi-serviceworker.js"></script>
+<script src="isolation.js"></script>
 <style>
   html { color-scheme: dark; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1115; }
